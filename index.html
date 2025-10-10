@@ -25,50 +25,42 @@
                             image : 'monalisa.jpg',
                             title: 'famous mona lisa',
                             description: 'The Mona Lisa is the portrait of a young woman, against a background of a mountainous landscape'
-                        }
-                        ,
+                        },
                         {
                             image : 'rocks.jpg',
                             title: 'virgin whit it rocks',
                             description: 'virgin women in a room whit her childs'
-                        }
-                        ,
+                        },
                         {
                             image : 'mundi.jpg',
                             title: 'salvator mundi',
                             description: 'the great salvator mundi'
-                        }
-                        ,
+                        },
                         {
                             image : 'ermine.jpg',
                             title: 'cecilia gallerani',
                             description: 'its a portrait of  cecilia gallerani'
-                        }
-                        ,
+                        },
                         {
                             image : 'madonna.jpg',
                             title: 'madonna work art',
                             description: 'the eyes chico they never lie'
-                        }
-                        ,
+                        },
                         {
                             image : 'inthree.jpg',
                             title: 'in threee',
                             description: 'virgin women face in three parts'
                         }
-                        ,
-                        {   
+                        ,{   
                             image : 'sheet.jpg',
                             title: 'drawings of davinci',
                             description: 'small sheet page of davinci'
-                        }
-                        ,
+                        },
                         {
                             image : 'virgin.jpg',
                             title: 'virgin whit her mother',
                             description: 'depicting the Virgin Mary seated on the lap of her mother'
-                        }
-                        ,
+                        },
                         {
                             image : 'vst.jpg',
                             title: 'the virgin whit St anne',
@@ -80,6 +72,21 @@
                             description: 'Wreath of Laurel, Palm, and Juniper with a Scroll inscribed Virtutem Forma Decorat'
                         }
                     ];
-                </script>
+
+                    const gallerycontainer = document.getElementById('gallery-container');
+                    arts.forEach(art => {
+
+                        const   cardHTML =  ` <div class="bg-gray-800 rounded-lg shadow-lg overflow-hidden transforn hover:scale-105 transition-transform duration-300" > 
+                                <img src="${art.image}" alt="${art.title} class="w-full h-64 object-cover">
+                                <div class="p-6">
+                                <h2 class="text-2xl font-semibold text-white"> ${art.title} </h2>
+                                <p class="text-gray-500 mt-2"> ${art.description} </p>
+                                </div>
+                            </div>
+                            `
+                        gallerycontainer.innerHTML += cardHTML;
+                    })
+
+                    </script>
             </body>
     </html>
