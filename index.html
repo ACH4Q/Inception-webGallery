@@ -16,10 +16,18 @@
         <footer class="py-6 text-center text-gray-500">
             <p>Inception Project Bonus Part | Static Webpage</p>
         </footer>
-
+        <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+            <div class="bg-gray-800 p-4 rounded-lg shadow-xl max-w-3xl max-h-[90vh] relative text-center">
+                <span id="modal-close" class="absolute top-0 right-3 text-white text-4xl font-bold cursor-pointer">&times;</span>
+                <img id="modal-image" src="" alt="Artwork" class="w-full h-auto object-contain max-h-[70vh]">
+                <div class="p-4">
+                    <h3 id="modal-title" class="text-2xl font-semibold text-white"></h3>
+                    <p id="modal-description" class="text-gray-400 mt-2"></p>
+                </div>
+            </div>
+        </div>
         <script>
-            const arts =
-            [
+            const arts = [
                 {
                     image : 'Ginevra.jpg',
                     title: 'Ginevra de Benci',
@@ -76,12 +84,18 @@
                     description: 'Inscribed with the motto Virtutem Forma Decorat ("Beauty adorns Virtue").'
                 }
             ];
-
-            const gallerycontainer = document.getElementById('gallery-container');
-            
+            const galleryContainer = document.getElementById('gallery-container');
+            const imageModal = document.getElementById('image-modal');
+            const modalImage = document.getElementById('modal-image');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDescription = document.getElementById('modal-description');
+            const modalCloseBtn = document.getElementById('modal-close');
             arts.forEach(art => {
-                const cardHTML =  `
-                    <div class="bg-gray-800 rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                const cardHTML = `
+                    <div class="artwork-card bg-gray-800 rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-transform duration-300 cursor-pointer"
+                         data-image="${art.image}"
+                         data-title="${art.title}"
+                         data-description="${art.description}">
                         <img src="${art.image}" alt="${art.title}" class="w-full h-64 object-cover">
                         <div class="p-6">
                             <h2 class="text-2xl font-semibold text-white">${art.title}</h2>
@@ -89,7 +103,38 @@
                         </div>
                     </div>
                 `;
-                gallerycontainer.innerHTML += cardHTML;
+                galleryContainer.innerHTML += cardHTML;
+            });
+            galleryContainer.addEventListener('click', (event) => {
+                const clickedCard = event.target.closest('.artwork-card');
+
+                if (clickedCard) {
+                    const imageSrc = clickedCard.dataset.image;
+                    const title = clickedCard.dataset.title;
+                    const description = clickedCard.dataset.description;
+
+                    modalImage.src = imageSrc;
+                    modalTitle.textContent = title;
+                    modalDescription.textContent = description;
+
+                    imageModal.classList.remove('hidden');
+                }
+            });
+            const closeModal = () => {
+                imageModal.classList.add('hidden');
+            };
+            modalCloseBtn.addEventListener('click', closeModal);
+
+            imageModal.addEventListener('click', (event) => {
+                if (event.target === imageModal) {
+                    closeModal();
+                }
+            });
+
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && !imageModal.classList.contains('hidden')) {
+                    closeModal();
+                }
             });
         </script>
     </body>
